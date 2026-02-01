@@ -23,7 +23,7 @@ client = mqtt.Client(client_id=f"sub-{args.user}", clean_session=True)
 
 topic_temp = f"temperatura/{args.city}/{args.user}"
 topic_hum  = f"humedad/{args.city}/{args.user}"
-topic_lux  = f"iluminancia/{args.city}/{args.user}"
+topic_lux  = f"luminosidad/{args.city}/{args.user}"
 
 # Callbacks 
 def on_connect(client, userdata, flags, rc):
@@ -69,9 +69,9 @@ def on_message(client, userdata, msg):
             print(f"temperatura: {value}")
         elif msg.topic.startswith("humedad/"):
             print(f"humedad: {value}")
-        elif msg.topic.startswith("iluminancia/"):
+        elif msg.topic.startswith("luminosidad/"):
             unit = unit if unit else "lux"
-            print(f"iluminancia: {value} {unit}")
+            print(f"luminosidad: {value} {unit}")
         else:
            
             print(f"{msg.topic}: {value}")

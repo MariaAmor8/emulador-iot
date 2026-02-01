@@ -55,7 +55,7 @@ time.sleep(1)
 while True:
     topic1 = "temperatura/{}/{}".format(args.city, args.user)
     topic2 = "humedad/{}/{}".format(args.city, args.user)
-    topic3 = "iluminancia/{}/{}".format(args.city, args.user)
+    topic3 = "luminosidad/{}/{}".format(args.city, args.user)
 
     value1 = float(round(uniform(10, 30), 1))
     value2 = float(round(uniform(50, 99), 1))

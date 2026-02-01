@@ -1,11 +1,11 @@
 # Emulador IoT - Extensión de Iluminancia para REMA
 
-Este proyecto es una extensión para el sistema REMA que permite emular y medir la cantidad de luz (iluminancia) mediante sensores IoT. El sistema publica y recibe datos de sensores emulados de temperatura, humedad e iluminancia a través de MQTT.
+Este proyecto es una extensión para el sistema REMA que permite emular y medir la cantidad de luz (iluminancia/luminosidad) mediante sensores IoT. El sistema publica y recibe datos de sensores emulados de temperatura, humedad y luminosidad a través de MQTT.
 
 ## Descripción
 
 El emulador consta de dos componentes principales:
-- **Publicador (pub.py)**: Emula sensores IoT que envían datos de temperatura, humedad e iluminancia
+- **Publicador (pub.py)**: Emula sensores IoT que envían datos de temperatura, humedad y luminosidad
 - **Suscriptor (sub.py)**: Recibe los datos de los sensores
 
 ## Requisitos Previos
@@ -92,7 +92,7 @@ Una vez conectado, se deberían ver los datos:
 Suscrito. Esperando datos...
 temperatura: 23.5
 humedad: 75.2
-iluminancia: 1234.5 lux
+luminosidad: 1234.5 lux
 ```
 
 ### Detener el suscriptor
@@ -110,7 +110,7 @@ python3 pub.py --user TU_USUARIO --passwd TU_CONTRASEÑA --city TU_CIUDAD
 El publicador enviará datos aleatorios cada 2 segundos:
 - **Temperatura**: entre 10°C y 30°C
 - **Humedad**: entre 50% y 99%
-- **Iluminancia**: entre 0 y 5000 lux
+- **Luminosidad**: entre 0 y 5000 lux
 
 ## Parámetros Opcionales
 
@@ -128,7 +128,7 @@ El sistema utiliza los siguientes topics:
 
 - `temperatura/{ciudad}/{usuario}` - Datos de temperatura
 - `humedad/{ciudad}/{usuario}` - Datos de humedad
-- `iluminancia/{ciudad}/{usuario}` - Datos de iluminancia (luz)
+- `luminosidad/{ciudad}/{usuario}` - Datos de iluminancia (luz)
 
 ## Estructura del Proyecto
 
